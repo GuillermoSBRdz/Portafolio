@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tametsi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <div id="splash-screen">
+    <img id="splash-image" src="Fondos _.png" alt="Pantalla de inicio">
+    <button id="play-button">Jugar</button>
+  </div>
+
+
+  <h1>TAMETSI</h1>
+
+  <div class="toolbar">
+    <div class="group">
+      <label for="levelSel">Mapa:</label>
+      <select id="levelSel"></select>
+
+      <label for="modeSel">Modo:</label>
+      <select id="modeSel">
+        <option value="mostrar">Mostrar bombas</option>
+        <option value="ocultar">Ocultar bombas ( ? )</option>
+      </select>
+
+      <button id="btnReset">Reiniciar</button>
+    </div>
+
+    <div class="stats">
+      <div>Bombas: <b id="bombTotal">0</b></div>
+      <div>Marcadas: <b id="flagCount">0</b></div>
+      <div>Reveladas: <b id="revCount">0</b></div>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <svg id="svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="banner" class="banner">Clic izquierdo: revelar • Clic derecho: bandera </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    document.getElementById('play-button').addEventListener('click', function() {
+      document.getElementById('splash-screen').classList.add('hidden');
+    });
+  </script>
+
+<div class="sparkle-hex"></div>
+<div class="sparkle-hex"></div>
+<div class="sparkle-hex"></div>
+</body>
+</html>

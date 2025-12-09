@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('resources/home_background.png');
+    background-size:cover;
+    background-position: center;
+    overflow: hidden; /* evitar barras de desplazamiento */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-container {
+    position: relative; /* permitir posicionar las frutas */
+    width: 900px;
+    height: 600px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden; /* cortar las frutas que salen */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    cursor: crosshair; /* indicar que se puede cortar */
+}
+
+/* estilo del marcador de puntos */
+#score-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* estilo del reloj */
+#timer-container {
+    position: absolute;
+    top: 10px;
+    right: 10px; /* ubicar a la derecha */
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#combo-display {
+    font-size: 16px;
+    color: #FFD700;
+    text-align: center;
+    display: none; /* ocultar al inicio */
+}
+
+.fruit {
+    position: absolute; /* permitir que se muevan */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.fruit:hover {
+    transform: scale(1.1);
+}
+
+/* efecto visual del corte */
+.slice-effect {
+    position: absolute;
+    width: 80px;
+    height: 8px;
+    background: linear-gradient(to right, transparent, white, transparent);
+    border-radius: 5px;
+    animation: fadeOut 0.5s forwards; /* hacer desaparecer el efecto */
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* mensaje emergente de combo */
+.combo-message {
+    position: absolute;
+    color: #FFD700;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    animation: comboPop 1.5s forwards; /* animar la aparicion */
+    z-index: 15;
+}
+
+@keyframes comboPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+/* pantalla de inicio principal (boton jugar) */
+#main-start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent; /* mantener el fondo visible */
+    color: white;
+    z-index: 20;
+}
+
+#main-play-button {
+    margin-top: 400px; /* bajar el boton en la pantalla */
+    padding: 20px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #FF4500; 
+    color: white;
+    border: 3px solid #FFD700; 
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.7);
+    transition: all 0.3s ease;
+
+}
+
+#main-play-button:hover {
+    background-color: #FF6347; 
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 69, 0, 1);
+}
+
+/* pantalla de opciones (modo y dificultad) */
+#options-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* comenzar oculto */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7); /* oscurecer el fondo del juego */
+    color: white;
+    z-index: 20;
+}
+
+/* pantalla de game over */
+#game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* comenzar oculto */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    z-index: 20;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.fruit.sliced {
+    pointer-events: none; /* evitar cortar la misma fruta dos veces */
+}
+
+/* contenedor de opciones (menu vertical) */
+.buttons {
+    width: 100%;
+    max-width: 400px; 
+    margin: 30px auto;
+    gap: 30px; /* separar los elementos */
+    padding: 25px; 
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.vertical-options {
+    flex-direction: column; /* apilar las opciones */
+    justify-content: center;
+    align-items: stretch;
+}
+
+.buttons-fila {
+    width: 100%; 
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* etiquetas */
+.label-mode,
+.label-diff {
+    font-weight: bold;
+    margin-bottom: 10px; 
+    text-align: left; 
+    display: block;
+    font-size: 18px;
+    color: #f0f0f0;
+}
+
+/* selectores de modo/dificultad */
+.select-mode,
+.select-diff {
+    padding: 14px 15px; 
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #4CAF50; 
+    background-color: rgba(76, 175, 80, 0.9); 
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    appearance: none; /* quitar el estilo nativo del select */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.select-mode:hover,
+.select-diff:hover {
+    background-color: #45a049;
+    border-color: #66BB6A;
+}
+
+
+/* boton de comenzar juego */
+#start-button{
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: #2196F3; 
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease, transform 0.1s;
+    margin-top: 20px; 
+}
+
+#start-button:hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+}
+
+/* boton regresar (ajustado) */
+#restart-button{
+    width: auto; /* ajustar el ancho al contenido */
+    min-width: 200px;
+    padding: 15px 30px; 
+    
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: #FF9800; 
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease, transform 0.1s;
+    margin-top: 20px;
+}
+
+#restart-button:hover {
+    background-color: #FB8C00;
+    transform: translateY(-2px);
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUIT SUICIDE</title>
+    <link rel="icon" href="resources/clown_happy.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body id="body">
+    <div id="game-container">
+        <div id="score-container">
+            Puntos: <span id="score">0</span>
+            <div id="combo-display">Combo: <span id="combo-count">0</span>x</div>
+        </div>
+        
+        <div id="timer-container" style="display: none;">
+            Tiempo: <span id="timer-display"></span>
+        </div>
+        
+        <div id="main-start-screen">
+            <button id="main-play-button">Jugar</button>
+        </div>
+
+        <div id="options-screen" style="display: none;">
+            <div class="buttons vertical-options">
+                <div class="buttons-fila">  
+                    <label for="mode" class="label-mode">Modo de juego:</label>
+                    <select id="mode" class="select-mode">
+                        <option value="tiempo" selected>Por tiempo</option>
+                        <option value="bombas">Evitar bombas</option>
+                        <option value="clásico">Clásico</option>
+                    </select>
+                </div>
+                <br>
+                <div class="buttons-fila">
+                    <label for="difficulty" class="label-diff">Dificultad:</label>
+                    <select id="difficulty" class="select-diff">
+                        <option value="facil">Fácil</option>
+                        <option value="intermedio" selected>Intermedio</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
+
+                <div class="buttons-fila">
+                    <button id="start-button">Comenzar Juego</button>
+                </div>
+            </div>    
+        </div>
+        
+        <div id="game-over">
+            <h1>¡Juego Terminado!</h1>
+            <p>Puntuación final: <span id="final-score">0</span></p>
+            <p>Máximo combo: <span id="max-combo">0</span>x</p>
+            <br><br><br><br><br><br><br><br>
+            <button id="restart-button">Regresar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
